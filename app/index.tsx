@@ -1,11 +1,15 @@
 import { StyleSheet, View } from "react-native";
-import ToastApp from "../components/toast-vfiori/toast";
+import { ToastProvider } from "@/context";
+import CustomButton from "@/components/CustomButton/CustomButton";
 
-export default function HomeScreen() {
+
+export default function App() {
   return (
-    <View style={styles.container}>
-      <ToastApp />
-    </View>
+    <ToastProvider children>
+       <View style={styles.container}>
+         <CustomButton title={"text"}/>
+      </View>
+    </ToastProvider>
   );
 }
 
