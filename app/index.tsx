@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { ToastProvider } from "@/context";
 import CustomButton from "@/components/CustomButton/CustomButton";
 
-
+//hola
 export default function App() {
   return (
     <ToastProvider children>
