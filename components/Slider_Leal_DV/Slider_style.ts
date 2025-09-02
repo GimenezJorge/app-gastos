@@ -2,13 +2,15 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   sliderWrapper: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",   
+    justifyContent: "flex-start", 
+    gap: 8, 
   },
   toggleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 15, // Nota: `gap` no funciona en RN puro, podés usar `marginRight` manual si necesitás espacio.
+    gap: 15, 
   },
   toggleSwitch: {
     width: 60,

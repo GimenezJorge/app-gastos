@@ -10,4 +10,3 @@ export const styles = StyleSheet.create({
   },
 });
 
-//export { styles }; Tambien se puede exportar de esta forma. Usado en caso de tener multiples objetos para exportar en un mismo archivo.

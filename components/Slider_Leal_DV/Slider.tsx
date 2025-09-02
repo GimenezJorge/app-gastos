@@ -15,8 +15,10 @@ export default function Slider() {
         <View style={[styles.toggleSwitch, isOn ? styles.on : styles.off]}>
           <View style={[styles.toggleCircle, isOn ? styles.circleOn : styles.circleOff]} />
         </View>
-        <Text style={styles.label}>{isOn ? 'Prendido' : 'Apagado'}</Text>
       </TouchableOpacity>
+
+      <Text style={styles.label}>label</Text>
     </View>
+
   );
 }
