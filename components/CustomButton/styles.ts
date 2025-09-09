@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   text: {
-    color: themes.Text.primary,
+    color: themes.text.primary,
     fontSize: 16,
     fontWeight: "600",
   },
