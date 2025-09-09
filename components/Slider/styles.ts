@@ -1,3 +1,4 @@
+import { themes } from '@/constants/theme';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -28,21 +29,21 @@ export const styles = StyleSheet.create({
     top: 1,
   },
   on: {
-    backgroundColor: 'white',
+    backgroundColor: themes.Slider.on,
   },
   off: {
-    backgroundColor: '#FFA500',
+    backgroundColor: themes.Slider.off,
   },
   circleOn: {
-    backgroundColor: '#ff6a00',
+    backgroundColor: themes.Slider.circleOn,
     left: 31,
   },
   circleOff: {
-    backgroundColor: '#ffffff',
+    backgroundColor: themes.Slider.circleOff,
     left: 1,
   },
   label: {
-    color: 'white',
+    color: themes.Slider.label,
     fontSize: 18,
     marginLeft: 10,
   },
