@@ -29,21 +29,21 @@ export const styles = StyleSheet.create({
     top: 1,
   },
   on: {
-    backgroundColor: themes.Slider.on,
+    backgroundColor: themes.slider.on,
   },
   off: {
-    backgroundColor: themes.Slider.off,
+    backgroundColor: themes.slider.off,
   },
   circleOn: {
-    backgroundColor: themes.Slider.circleOn,
+    backgroundColor: themes.slider.circleOn,
     left: 31,
   },
   circleOff: {
-    backgroundColor: themes.Slider.circleOff,
+    backgroundColor: themes.slider.circleOff,
     left: 1,
   },
   label: {
-    color: themes.Slider.label,
+    color: themes.slider.label,
     fontSize: 18,
     marginLeft: 10,
   },

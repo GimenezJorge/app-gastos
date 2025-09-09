@@ -18,7 +18,7 @@ export const themes = {
     primary: "#007AFF",
     disabled: "#666666",
   },
-  Slider: {
+  slider: {
     on: "#ff6a00",
     off: "#FFA500",
     circleOn: "#ff6a00",
