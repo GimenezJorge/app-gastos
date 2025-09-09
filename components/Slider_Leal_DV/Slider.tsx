@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { styles } from './Slider_style';
 
-export default function Slider({ label = "Label" }) {
-  const [status, Setstatus] = useState(false);
+interface ISlider {
+  label: string;
+}
+
+export default function Slider({ label }: ISlider) {
+  const [status, setStatus] = useState(false);
 
   const toggle = () => {
-    Setstatus(prev => !prev);
+    setStatus(prev => !prev);
   };
 
   return (

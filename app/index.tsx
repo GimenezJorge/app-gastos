@@ -9,7 +9,7 @@ export default function App() {
     <ToastProvider>
       <View style={styles.container}>
         <CustomButton title={"text"} />
-        <Slider />
+        <Slider label="My Slider" />
       </View>
     </ToastProvider>
   );
