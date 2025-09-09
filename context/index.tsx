@@ -1,8 +1,8 @@
 // contexts/AuthContext.tsx
-import React, { createContext, useState, useContext, ReactNode } from 'react';
-import { ToastContextType } from '@/constants/interfaces';
-import { Notif } from '@/components/toast-vfiori/toast';
+import { Notif } from '@/components/Toast/Index';
 import { IStatus } from '@/constants/enums';
+import { ToastContextType } from '@/constants/interfaces';
+import React, { createContext, ReactNode, useContext, useState } from 'react';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
