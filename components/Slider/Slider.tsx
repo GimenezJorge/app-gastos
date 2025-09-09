@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { styles } from './Slider_style';
+import { styles } from './styles';
 
 interface ISlider {
   label: string;
@@ -14,14 +14,14 @@ export default function Slider({ label }: ISlider) {
   };
 
   return (
-    <View style={styles.SliderWrapper}>
-      <TouchableOpacity onPress={toggle} style={styles.ToggleContainer}>
-        <View style={[styles.ToggleSwitch, status ? styles.On : styles.Off]}>
-          <View style={[styles.ToggleCircle, status ? styles.CircleOn : styles.CircleOff]} />
+    <View style={styles.sliderWrapper}>
+      <TouchableOpacity onPress={toggle} style={styles.toggleContainer}>
+        <View style={[styles.toggleSwitch, status ? styles.on : styles.off]}>
+          <View style={[styles.toggleCircle, status ? styles.circleOn : styles.circleOff]} />
         </View>
       </TouchableOpacity>
 
-      <Text style={styles.Label}>{label}</Text>
+      <Text style={styles.label}>{label}</Text>
     </View>
   );
 }

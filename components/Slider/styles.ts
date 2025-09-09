@@ -1,18 +1,18 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  SliderWrapper: {
+  sliderWrapper: {
     flexDirection: "row",
     alignItems: "center",   
     justifyContent: "flex-start", 
     gap: 8, 
   },
-  ToggleContainer: {
+  toggleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 15, 
   },
-  ToggleSwitch: {
+  toggleSwitch: {
     width: 60,
     height: 30,
     borderRadius: 30,
@@ -20,28 +20,28 @@ export const styles = StyleSheet.create({
     position: 'relative',
     padding: 1,
   },
-  ToggleCircle: {
+  toggleCircle: {
     width: 28,
     height: 28,
     borderRadius: 14,
     position: 'absolute',
     top: 1,
   },
-  On: {
+  on: {
     backgroundColor: 'white',
   },
-  Off: {
+  off: {
     backgroundColor: '#FFA500',
   },
-  CircleOn: {
+  circleOn: {
     backgroundColor: '#ff6a00',
     left: 31,
   },
-  CircleOff: {
+  circleOff: {
     backgroundColor: '#ffffff',
     left: 1,
   },
-  Label: {
+  label: {
     color: 'white',
     fontSize: 18,
     marginLeft: 10,
