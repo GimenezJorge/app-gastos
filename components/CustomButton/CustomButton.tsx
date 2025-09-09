@@ -1,9 +1,12 @@
 // components/CustomButton.tsx
 
-import { IStatus } from '@/constants/enums';
-import { useToast } from '@/context';
-import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, GestureResponderEvent, ViewStyle, TextStyle } from 'react-native';
+import React from "react";
+import { TouchableOpacity, Text, ViewStyle, TextStyle } from "react-native";
+
+import { IStatus } from "../../constants/enums";
+import { useToast } from "../../context";
+
+import { styles } from "./styles";
 
 interface CustomButtonProps {
   title: string;
@@ -12,12 +15,16 @@ interface CustomButtonProps {
   disabled?: boolean;
 }
 
-const CustomButton: React.FC<CustomButtonProps> = ({ title, style, textStyle, disabled = false }) => {
-
-  const {showToast} = useToast()
+const CustomButton: React.FC<CustomButtonProps> = ({
+  title,
+  style,
+  textStyle,
+  disabled = false,
+}) => {
+  const { showToast } = useToast();
   return (
     <TouchableOpacity
-      onPress={()=> showToast(IStatus.error, "OLA")}
+      onPress={() => showToast(IStatus.success, "Success")}
       style={[styles.button, style, disabled && styles.disabled]}
       activeOpacity={0.7}
       disabled={disabled}
@@ -28,20 +35,3 @@ const CustomButton: React.FC<CustomButtonProps> = ({ title, style, textStyle, di
 };
 
 export default CustomButton;
-
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: '#007AFF',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  text: {
-    color: '#fff',
-    fontSize: 16,
-  },
-  disabled: {
-    backgroundColor: '#999',
-  },
-});
