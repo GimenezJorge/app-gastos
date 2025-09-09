@@ -10,14 +10,14 @@ export default function Slider({ label = "Label" }) {
   };
 
   return (
-    <View style={styles.sliderWrapper}>
-      <TouchableOpacity onPress={toggle} style={styles.toggleContainer}>
-        <View style={[styles.toggleSwitch, status ? styles.on : styles.off]}>
-          <View style={[styles.toggleCircle, status ? styles.circleOn : styles.circleOff]} />
+    <View style={styles.SliderWrapper}>
+      <TouchableOpacity onPress={toggle} style={styles.ToggleContainer}>
+        <View style={[styles.ToggleSwitch, status ? styles.On : styles.Off]}>
+          <View style={[styles.ToggleCircle, status ? styles.CircleOn : styles.CircleOff]} />
         </View>
       </TouchableOpacity>
 
-      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.Label}>{label}</Text>
     </View>
   );
 }
