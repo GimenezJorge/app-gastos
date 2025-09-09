@@ -18,6 +18,13 @@ export const themes = {
     primary: "#007AFF",
     disabled: "#666666",
   },
+  slider: {
+    on: "#ff6a00",
+    off: "#FFA500",
+    circleOn: "#ff6a00",
+    circleOff: "#ffffff",
+    label: "#ffffff",
+  },
 };
 
 export const screenHeight = Dimensions.get("window").height;
