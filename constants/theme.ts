@@ -21,7 +21,7 @@ export const themes = {
   slider: {
     on: "#ff6a00",
     off: "#FFA500",
-    circleOn: "#ffffff",
+    circleOn: "#ff6a00",
     circleOff: "#ffffff",
     label: "#ffffff",
   },
