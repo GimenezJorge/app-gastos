@@ -1,81 +1,104 @@
-import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { useState } from 'react';
+import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-native';
 
-export default function CustomInput({
-  placeholder,
-  label,
-  leftIcon,
-  rightIcon,
-  onRightIconPress,
-  value,
-  onChangeText,
-  maxLabelLength = 25,
-  maxTextLength = 50,
-  state = 'default', // 'default', 'success', 'error', 'loading'
-  errorMessage,
-}) {
-  const getBorderColor = () => {
-    switch(state) {
-      case 'success': return 'green';
-      case 'error': return 'red';
-      case 'loading': return 'gray';
-      default: return '#ccc';
-    }
+const MiInput = () => {
+  const [email, setEmail] = useState('');
+  const [isValid, setIsValid] = useState(null); // null = no mostrar ícono
+  const [loading, setLoading] = useState(false);
+
+  const validarEmail = (text) => {
+    setLoading(true);
+    setIsValid(null);
+
+    // Simular carga de validación
+    setTimeout(() => {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (text.length === 0) {
+        setIsValid(null);
+      } else {
+        setIsValid(regex.test(text));
+      }
+      setLoading(false);
+    }, 500); // medio segundo de “cargando”
   };
-
-  const renderIcon = (icon, color='black') => icon ? <Ionicons name={icon} size={20} color={color} /> : null;
-
-  const trimmedLabel = label && label.length > maxLabelLength 
-    ? label.slice(0, maxLabelLength) + '…' 
-    : label;
-
-  const trimmedValue = value && value.length > maxTextLength 
-    ? value.slice(0, maxTextLength) + '…' 
-    : value;
 
   return (
     <View style={styles.container}>
-      {label && <Text style={styles.label}>{trimmedLabel}</Text>}
-      <View style={[styles.inputWrapper, { borderColor: getBorderColor() }]}>
-        {leftIcon && renderIcon(leftIcon, '#555')}
-        <TextInput
-          style={styles.input}
-          placeholder={placeholder}
-          value={trimmedValue}
-          onChangeText={onChangeText}
-          placeholderTextColor="#aaa"
-        />
-        {rightIcon && (
-          <TouchableOpacity 
-            onPress={onRightIconPress} 
-            disabled={!onRightIconPress} 
-            style={styles.rightIconWrapper}
-          >
-            {renderIcon(rightIcon, '#555')}
-          </TouchableOpacity>
+      <Text style={styles.label}>Correo electrónico</Text>
+
+      <View style={styles.inputRow}>
+        <MaterialIcons name="person" size={20} color="#888" style={styles.icon} />
+
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.input}
+            placeholder="your_e-mail@example.com"
+            placeholderTextColor="#aaa"
+            value={email}
+            onChangeText={(text) => {
+              setEmail(text);
+              setLoading(true);
+              setIsValid(null);
+
+              setTimeout(() => {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (text.length === 0) {
+                  setIsValid(null);
+                } else {
+                  setIsValid(regex.test(text));
+                }
+                setLoading(false);
+              }, 500);
+  }}
+/>
+        </View>
+
+        {loading && <ActivityIndicator size="small" color="#888" style={styles.iconFeedback} />}
+        {!loading && isValid === true && (
+          <MaterialIcons name="check-circle" size={20} color="green" style={styles.iconFeedback} />
         )}
-        {state === 'success' && renderIcon('checkmark-circle', 'green')}
-        {state === 'error' && renderIcon('alert-circle', 'red')}
-        {state === 'loading' && renderIcon('refresh-circle', 'gray')}
+        {!loading && isValid === false && (
+          <MaterialIcons name="cancel" size={20} color="red" style={styles.iconFeedback} />
+        )}
       </View>
-      {errorMessage && <Text style={styles.error}>{errorMessage}</Text>}
     </View>
   );
-}
+};
+
 
 const styles = StyleSheet.create({
-  container: { marginVertical: 10 },
-  label: { fontSize: 14, marginBottom: 4, color: '#333' },
-  inputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    height: 44,
-    backgroundColor: '#fff'
+  container: {
+    padding: 20,
   },
-  input: { flex: 1, fontSize: 16, paddingVertical: 6, color: '#000' },
-  rightIconWrapper: { paddingLeft: 8 },
-  error: { color: 'red', fontSize: 12, marginTop: 4 }
+  input: {
+  color:'black',                   
+  fontSize: 16,
+  },
+  label: {
+    marginBottom: 8,
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  icon: {
+  marginRight: 8,
+},
+inputRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+},
+inputContainer: {
+  width: 230,
+  borderColor: '#ccc',
+  borderWidth: 1,
+  borderRadius: 4,
+  paddingHorizontal: 10,
+  height: 40,
+  justifyContent: 'center',
+},
+ iconFeedback: {
+    marginLeft: 8,
+  },
 });
+
+export default MiInput;
