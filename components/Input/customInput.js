@@ -11,7 +11,6 @@ const MiInput = () => {
     setLoading(true);
     setIsValid(null);
 
-    // Simular carga de validación
     setTimeout(() => {
       const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (text.length === 0) {
@@ -20,7 +19,7 @@ const MiInput = () => {
         setIsValid(regex.test(text));
       }
       setLoading(false);
-    }, 500); // medio segundo de “cargando”
+    }, 1200);
   };
 
   return (
@@ -28,7 +27,7 @@ const MiInput = () => {
       <Text style={styles.label}>Correo electrónico</Text>
 
       <View style={styles.inputRow}>
-        <MaterialIcons name="person" size={20} color="#888" style={styles.icon} />
+        <MaterialIcons name="person" size={40} color="white" style={styles.icon} />
 
         <View style={styles.inputContainer}>
           <TextInput
@@ -38,66 +37,67 @@ const MiInput = () => {
             value={email}
             onChangeText={(text) => {
               setEmail(text);
-              setLoading(true);
-              setIsValid(null);
-
-              setTimeout(() => {
-                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (text.length === 0) {
-                  setIsValid(null);
-                } else {
-                  setIsValid(regex.test(text));
-                }
-                setLoading(false);
-              }, 500);
-  }}
-/>
+              validarEmail(text);
+            }}
+          />
         </View>
 
-        {loading && <ActivityIndicator size="small" color="#888" style={styles.iconFeedback} />}
+        {loading && <ActivityIndicator size="small" color="white" style={styles.iconFeedback} />}
         {!loading && isValid === true && (
-          <MaterialIcons name="check-circle" size={20} color="green" style={styles.iconFeedback} />
+          <MaterialIcons name="check-circle" size={25} color="orange" style={styles.iconFeedback} />
         )}
         {!loading && isValid === false && (
-          <MaterialIcons name="cancel" size={20} color="red" style={styles.iconFeedback} />
+          <MaterialIcons name="cancel" size={25} color="red" style={styles.iconFeedback} />
         )}
       </View>
+
+      {/* Mensaje de error debajo del input */}
+      {!loading && isValid === false && (
+        <Text style={styles.errorText}>Usuario o contraseña incorrecta</Text>
+      )}
     </View>
   );
 };
 
-
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
+    padding: 70,
+    backgroundColor: "#888"
   },
   input: {
-  color:'black',                   
-  fontSize: 16,
+    color: 'black',
+    fontSize: 16,
   },
   label: {
     marginBottom: 8,
-    fontSize: 16,
-    fontWeight: '500',
+    fontSize: 17,
+    fontWeight: '400',
+    color: 'orange',
+    marginLeft: 48,
   },
   icon: {
-  marginRight: 8,
-},
-inputRow: {
-  flexDirection: 'row',
-  alignItems: 'center',
-},
-inputContainer: {
-  width: 230,
-  borderColor: '#ccc',
-  borderWidth: 1,
-  borderRadius: 4,
-  paddingHorizontal: 10,
-  height: 40,
-  justifyContent: 'center',
-},
- iconFeedback: {
-    marginLeft: 8,
+    marginRight: 8,
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  inputContainer: {
+    width: 230,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    height: 33,
+    backgroundColor: 'orange',
+    justifyContent: 'center',
+  },
+  iconFeedback: {
+    marginLeft: 10,
+  },
+  errorText: {
+    color: 'red',
+    fontSize: 14,
+    marginLeft: 60,
+    marginTop: 0, 
   },
 });
 
