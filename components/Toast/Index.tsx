@@ -5,7 +5,7 @@ import { screenHeight, themes } from "@/constants/theme";
 import { NotifProps } from "@/constants/interfaces";
 import { IStatus } from "@/constants/enums";
 
-import { styles } from "./style";
+import { styles } from "./styles";
 
 const DURATION = 700;
 const VISIBLE_TIME = 3000; // 3 segundos visible
@@ -51,7 +51,7 @@ export function Notif({ status, text, isVisible }: NotifProps) {
 
     // Cleanup: limpiar el timeout si el componente se desmonta
     return () => clearTimeout(timer);
-  }, [isVisible]);
+  }, [isVisible, translateY]);
 
   if (!isVisible) return null;
 

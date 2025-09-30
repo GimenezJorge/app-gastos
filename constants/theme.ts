@@ -9,14 +9,16 @@ export const themes = {
   text: {
     primary: "#ffffff",
     secondary: "#f5f5f5",
+    disabled: "#e0e0e0", // agregado
   },
   background: {
     primary: "#111111",
     secondary: "#1e1e1e",
   },
   button: {
-    primary: "#007AFF",
-    disabled: "#666666",
+    primary: "#EA8512",
+    disabled: "#ea85127a",
+    secondaryBorder: "#EA8512", // agregado para los secundarios
   },
   slider: {
     on: "#ff6a00",
@@ -37,6 +39,12 @@ export const themes = {
   },
   label: {
     color: "#d69e0d",
+  },
+  header: {
+    backgroundColor: "#D9D9D9",
+    text: "#111111",
+    icon: "#111111",
+    buttonBg: "#FFFFFF",
   },
 };
 

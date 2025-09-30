@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: themes.background.primary,
     padding: 20,
-
     color: "white",
   },
 });

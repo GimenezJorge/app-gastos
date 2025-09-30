@@ -3,3 +3,8 @@ export enum IStatus {
   error = "error",
   warning = "warning",
 }
+
+export enum BtnVariant {
+  PRIMARY = "primary",
+  SECONDARY = "secondary",
+}
