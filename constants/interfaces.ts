@@ -10,3 +10,11 @@ export interface ToastContextType {
   status:IStatus;
   showToast: (status: IStatus, text: string) => void;
 }
+import { BtnVariant } from "./enums";
+export interface ButtonProps {
+  title: string;
+  onPress?: () => void;
+  variant?: BtnVariant;
+  disabled?: boolean;
+  isLoading?: boolean;
+}
