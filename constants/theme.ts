@@ -25,6 +25,19 @@ export const themes = {
     circleOff: "#ffffff",
     label: "#ffffff",
   },
+  input: {
+    background: "#d69e0d",
+    text: "#000000ff",
+    placeholder: "#cfa960",
+    borderColor: "#ccc",
+    shadowColor: "#000",
+  },
+  icon: {
+    color: "#ffffffff",
+  },
+  label: {
+    color: "#d69e0d",
+  },
 };
 
 export const screenHeight = Dimensions.get("window").height;
