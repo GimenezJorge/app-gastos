@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import CustomButton from "@/components/CustomButton/CustomButton";
+import Header from "@/components/Header/Header";
+
 import Slider from "@/components/Slider/Slider";
 import Button from "@/components/Button/Button";
 import { ToastProvider } from "@/context";
@@ -32,8 +34,14 @@ export default function App() {
   return (
     <ToastProvider>
       <View style={styles.container}>
+        <Header
+          title="TITULO"
+          onBackPress={() => console.log("Volver")}
+          onNextPress={() => console.log("Siguiente")}
+        />
         {/* 🔹 Lo que ya estaba antes */}
         <CustomButton title={"text"} />
+        
         <Slider label="My Slider" />
 
         {/* 🔹 Botón Login */}
