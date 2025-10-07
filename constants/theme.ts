@@ -46,6 +46,11 @@ export const themes = {
     icon: "#111111",
     buttonBg: "#FFFFFF",
   },
+  validation: {
+    errorColor: "#D32F2F",
+    successColor: "#388E3C",
+    warningColor: "#ffc760ff",
+  },
 };
 
 export const screenHeight = Dimensions.get("window").height;

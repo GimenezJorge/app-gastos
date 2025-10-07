@@ -27,25 +27,67 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 1,
-    overflow: "hidden",
+    overflow: "hidden", // Evita que íconos salgan del borde redondeado
   },
   iconContainer: {
-    // ← Fondo naranja
+    // Ícono izquierdo (ej: mail, lock) → fondo naranja
     paddingHorizontal: 12,
     paddingVertical: 12,
     justifyContent: "center",
     alignItems: "center",
     borderTopLeftRadius: 8,
     borderBottomLeftRadius: 8,
+    backgroundColor: "#FF7A00", // Naranja por defecto
   },
   input: {
-    flex: 1, // ← Ocupa todo el espacio restante
+    flex: 1,
     paddingVertical: 12,
     paddingHorizontal: 12,
     fontSize: 16,
     color: themes.input.text || "#333",
-    backgroundColor: "transparent", // ← Sin fondo, hereda del contenedor
-    borderWidth: 0, // ← Sin borde propio
-    borderRadius: 0, // ← Sin redondeo propio
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    borderRadius: 0,
+  },
+  validationIconContainer: {
+    // Ícono derecho (✓ o ✗)
+    position: "absolute",
+    right: 12,
+    justifyContent: "center",
+    alignItems: "center",
+    // No necesita fondo, solo el ícono encima del input
+  },
+  errorIcon: {
+    color: themes.validation?.errorColor || "red",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  successIcon: {
+    color: themes.validation?.successColor || "green",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  warningIcon: {
+    color: themes.toast.warning || "yellow",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  errorMessage: {
+    marginTop: 6,
+    marginLeft: 6,
+    fontSize: 12,
+    color: themes.validation?.errorColor || "red",
+  },
+  warningMessage: {
+    marginTop: 6,
+    marginLeft: 6,
+    fontSize: 12,
+    color: themes.validation?.warningColor || "yellow",
+  },
+  successMessage: {
+    marginTop: 6,
+    marginLeft: 6,
+    fontSize: 12,
+    color: themes.validation?.successColor || "green",
   },
 });

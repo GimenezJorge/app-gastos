@@ -10,6 +10,9 @@ export enum InputIcon {
   Password = "password",
   User = "user",
   Phone = "phone",
+  Success = "success",
+  Error = "error",
+  Warning = "warning",
 }
 
 // === 2. Mapea cada tipo al ícono visual correspondiente ===
@@ -39,6 +42,21 @@ const iconMap: Record<InputIcon, IconMapper> = {
     name: "phone",
     component: MaterialIcons,
     color: themes.icon.color,
+  },
+  [InputIcon.Success]: {
+    name: "checkmark-circle",
+    component: Ionicons,
+    color: themes.validation.successColor,
+  },
+  [InputIcon.Error]: {
+    name: "cancel",
+    component: MaterialIcons,
+    color: themes.validation.errorColor,
+  },
+  [InputIcon.Warning]: {
+    name: "warning",
+    component: MaterialIcons,
+    color: themes.validation.warningColor,
   },
 };
 
