@@ -1,4 +1,4 @@
-import { Dimensions, TouchableOpacity } from "react-native";
+import { Dimensions } from "react-native";
 
 export const themes = {
   toast: {
@@ -27,12 +27,30 @@ export const themes = {
     circleOff: "#ffffff",
     label: "#ffffff",
   },
-header: {
-  backgroundColor: "#D9D9D9", 
-  text: "#111111",            
-  icon: "#111111",            
-  buttonBg: "#FFFFFF",     
-},
+  input: {
+    background: "#d69e0d",
+    text: "#000000ff",
+    placeholder: "#cfa960",
+    borderColor: "#ccc",
+    shadowColor: "#000",
+  },
+  icon: {
+    color: "#ffffffff",
+  },
+  label: {
+    color: "#d69e0d",
+  },
+  header: {
+    backgroundColor: "#D9D9D9",
+    text: "#111111",
+    icon: "#111111",
+    buttonBg: "#FFFFFF",
+  },
+  validation: {
+    errorColor: "#D32F2F",
+    successColor: "#388E3C",
+    warningColor: "#ffc760ff",
+  },
 };
 
 export const screenHeight = Dimensions.get("window").height;

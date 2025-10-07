@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 8,
     alignItems: "center",
+    margin: 20,
   },
   text: {
     color: themes.text.primary,

@@ -1,19 +1,25 @@
 import React, { useState } from "react";
+import { View } from "react-native";
+
 import CustomButton from "@/components/CustomButton/CustomButton";
 import Header from "@/components/Header/Header";
-
+import CustomInput from "@/components/Input/CustomInput";
 import Slider from "@/components/Slider/Slider";
 import Button from "@/components/Button/Button";
+
 import { ToastProvider } from "@/context";
-import { View } from "react-native";
+import { BtnVariant, IStatus } from "@/constants/enums";
+import { InputIcon } from "@/constants/icons";
+
 import { styles } from "./styles";
-import { BtnVariant } from "@/constants/enums"; // tu enum de variantes
 
 export default function App() {
   const [loginLoading, setLoginLoading] = useState(false);
   const [signupLoading, setSignupLoading] = useState(false);
   const [loginDisabled, setLoginDisabled] = useState(false);
   const [signupDisabled, setSignupDisabled] = useState(false);
+  const [inputText, setInputText] = useState("");
+  const [status, setStatus] = useState<IStatus | undefined>(undefined);
 
   const simulateLoading = (
     setLoading: React.Dispatch<React.SetStateAction<boolean>>,
@@ -41,7 +47,7 @@ export default function App() {
         />
         {/* 🔹 Lo que ya estaba antes */}
         <CustomButton title={"text"} />
-        
+
         <Slider label="My Slider" />
 
         {/* 🔹 Botón Login */}
@@ -62,12 +68,22 @@ export default function App() {
           disabled={signupDisabled}
         />
 
-        {/* 🔹 Botón Reset */}
-        <Button
-          title="Reset"
-          variant={BtnVariant.SECONDARY}
-          onPress={resetButtons}
+        {/*  Botón Reset */}
+        <Button title="Reset" variant={BtnVariant.SECONDARY} onPress={resetButtons} />
+
+        {/* input correo*/}
+        <CustomInput
+          label="correo electronico"
+          placeholder="Escribe algo"
+          value={inputText}
+          onChangeText={setInputText}
+          icon={InputIcon.Email}
+          validationStatus={status}
+          errorMessage={status === IStatus.error ? "Correo inválido" : ""}
         />
+        <Button title="✅ Éxito" onPress={() => setStatus(IStatus.success)} />
+        <Button title="❌ Error" onPress={() => setStatus(IStatus.error)} />
+        <Button title="⚠️ Advertencia" onPress={() => setStatus(IStatus.warning)} />
       </View>
     </ToastProvider>
   );

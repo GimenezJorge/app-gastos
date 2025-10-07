@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#111",
-    padding: 20,
+    padding: 120,
   },
 });
-
