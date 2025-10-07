@@ -12,7 +12,6 @@ import { BtnVariant, IStatus } from "@/constants/enums";
 import { InputIcon } from "@/constants/icons";
 
 import { styles } from "./styles";
-import { BtnVariant } from "@/constants/enums"; // tu enum de variantes
 
 export default function App() {
   const [loginLoading, setLoginLoading] = useState(false);
@@ -48,7 +47,7 @@ export default function App() {
         />
         {/* 🔹 Lo que ya estaba antes */}
         <CustomButton title={"text"} />
-        
+
         <Slider label="My Slider" />
 
         {/* 🔹 Botón Login */}
