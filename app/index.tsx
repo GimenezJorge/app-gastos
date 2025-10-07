@@ -12,6 +12,7 @@ import { BtnVariant, IStatus } from "@/constants/enums";
 import { InputIcon } from "@/constants/icons";
 
 import { styles } from "./styles";
+import { BtnVariant } from "@/constants/enums"; // tu enum de variantes
 
 export default function App() {
   const [loginLoading, setLoginLoading] = useState(false);
@@ -45,12 +46,12 @@ export default function App() {
           onBackPress={() => console.log("Volver")}
           onNextPress={() => console.log("Siguiente")}
         />
-        {/*  Lo que ya estaba antes */}
+        {/* 🔹 Lo que ya estaba antes */}
         <CustomButton title={"text"} />
-
+        
         <Slider label="My Slider" />
 
-        {/*  Botón Login */}
+        {/* 🔹 Botón Login */}
         <Button
           title="Login"
           variant={BtnVariant.PRIMARY}
@@ -59,7 +60,7 @@ export default function App() {
           disabled={loginDisabled}
         />
 
-        {/*  Botón Sign Up */}
+        {/* 🔹 Botón Sign Up */}
         <Button
           title="Sign Up"
           variant={BtnVariant.SECONDARY}

@@ -1,4 +1,4 @@
-import { Dimensions } from "react-native";
+import { Dimensions, TouchableOpacity } from "react-native";
 
 export const themes = {
   toast: {
