@@ -1,17 +1,20 @@
 import React, { useState } from "react";
 import { View } from "react-native";
 
+import Button from "@/components/Button/Button";
 import CustomButton from "@/components/CustomButton/CustomButton";
 import Header from "@/components/Header/Header";
 import CustomInput from "@/components/Input/CustomInput";
 import Slider from "@/components/Slider/Slider";
-import Button from "@/components/Button/Button";
 
-import { ToastProvider } from "@/context";
 import { BtnVariant, IStatus } from "@/constants/enums";
 import { InputIcon } from "@/constants/icons";
+import { ToastProvider } from "@/context";
 
 import { styles } from "./styles";
+
+// 👇 IMPORTAMOS EL NUEVO COMPONENTE
+import AuthManager from "@/test/asyncStorage/asyncStorage";
 
 export default function App() {
   const [loginLoading, setLoginLoading] = useState(false);
@@ -45,21 +48,15 @@ export default function App() {
           onBackPress={() => console.log("Volver")}
           onNextPress={() => console.log("Siguiente")}
         />
-        {/* 🔹 Lo que ya estaba antes */}
+
         <CustomButton title={"text"} />
 
         <Slider label="My Slider" />
 
-        {/* 🔹 Botón Login */}
-        <Button
-          title="Login"
-          variant={BtnVariant.PRIMARY}
-          onPress={() => simulateLoading(setLoginLoading, setLoginDisabled)}
-          isLoading={loginLoading}
-          disabled={loginDisabled}
-        />
+        {/* 🔹 NUEVO: Manejo de token (Login / Logout real con AsyncStorage) */}
+        <AuthManager />
 
-        {/* 🔹 Botón Sign Up */}
+        {/* 🔹 Botón Sign Up (lo dejé por separado por si te sirve para otra cosa) */}
         <Button
           title="Sign Up"
           variant={BtnVariant.SECONDARY}
@@ -68,10 +65,8 @@ export default function App() {
           disabled={signupDisabled}
         />
 
-        {/*  Botón Reset */}
         <Button title="Reset" variant={BtnVariant.SECONDARY} onPress={resetButtons} />
 
-        {/* input correo*/}
         <CustomInput
           label="correo electronico"
           placeholder="Escribe algo"
@@ -81,6 +76,7 @@ export default function App() {
           validationStatus={status}
           errorMessage={status === IStatus.error ? "Correo inválido" : ""}
         />
+
         <Button title="✅ Éxito" onPress={() => setStatus(IStatus.success)} />
         <Button title="❌ Error" onPress={() => setStatus(IStatus.error)} />
         <Button title="⚠️ Advertencia" onPress={() => setStatus(IStatus.warning)} />
