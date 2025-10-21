@@ -10,11 +10,10 @@ import Slider from "@/components/Slider/Slider";
 import { BtnVariant, IStatus } from "@/constants/enums";
 import { InputIcon } from "@/constants/icons";
 import { ToastProvider } from "@/context";
+import AuthManager from "@/test/asyncStorage/asyncStorage";
 
 import { styles } from "./styles";
 
-// 👇 IMPORTAMOS EL NUEVO COMPONENTE
-import AuthManager from "@/test/asyncStorage/asyncStorage";
 
 export default function App() {
   const [loginLoading, setLoginLoading] = useState(false);
@@ -53,10 +52,16 @@ export default function App() {
 
         <Slider label="My Slider" />
 
-        {/* 🔹 NUEVO: Manejo de token (Login / Logout real con AsyncStorage) */}
+        <Button
+          title="Login"
+          variant={BtnVariant.PRIMARY}
+          onPress={() => simulateLoading(setLoginLoading, setLoginDisabled)}
+          isLoading={loginLoading}
+          disabled={loginDisabled}
+        />
+
         <AuthManager />
 
-        {/* 🔹 Botón Sign Up (lo dejé por separado por si te sirve para otra cosa) */}
         <Button
           title="Sign Up"
           variant={BtnVariant.SECONDARY}
