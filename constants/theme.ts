@@ -23,10 +23,16 @@ export const themes = {
   slider: {
     on: "#ff6a00",
     off: "#FFA500",
-    circleOn: "#ff6a00",
+    circleOn: "#ffffff",
     circleOff: "#ffffff",
     label: "#ffffff",
   },
+header: {
+  backgroundColor: "#D9D9D9", 
+  text: "#111111",            
+  icon: "#111111",            
+  buttonBg: "#FFFFFF",     
+},
   input: {
     background: "#d69e0d",
     text: "#000000ff",
@@ -39,12 +45,6 @@ export const themes = {
   },
   label: {
     color: "#d69e0d",
-  },
-  header: {
-    backgroundColor: "#D9D9D9",
-    text: "#111111",
-    icon: "#111111",
-    buttonBg: "#FFFFFF",
   },
   validation: {
     errorColor: "#D32F2F",

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View } from "react-native";
 
+import EjemploFormik from "@/components/ejemplo_formik/ejemplo_formik";
 import Button from "@/components/Button/Button";
 import CustomButton from "@/components/CustomButton/CustomButton";
 import Header from "@/components/Header/Header";
@@ -49,9 +50,9 @@ export default function App() {
         />
 
         <CustomButton title={"text"} />
-
         <Slider label="My Slider" />
-
+        <EjemploFormik />
+        {/* 🔹 Botón Login */}
         <Button
           title="Login"
           variant={BtnVariant.PRIMARY}
